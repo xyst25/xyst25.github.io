@@ -64,19 +64,20 @@ nav a{color:#fff;text-decoration:none;font:600 13px var(--b);padding:8px 13px;bo
  <div class="wrap">
   <div class="glass hero">
   <h1>Vedant Trivedi</h1>
-  <p>Front-End Developer · React · AI/LLM Tools · Gandhinagar, Gujarat</p>
+  <p>AI-Assisted Front-End Developer · LLM Tools · React · Gandhinagar, Gujarat</p>
   <div class="row"><button class="primary" id="gas">Hold to accelerate</button><a class="btn" href="#projects">See projects</a><a class="btn" href="#contact">Contact</a></div>
   </div>
  </div>
  <div id="speed" aria-hidden="true">40 km/h</div>
 </header>
 <main class="wrap">
-<section id="about" ><h2>About</h2><p class="glass">B.Tech IT student at Indus University (class of 2027) building web and mobile apps with React, JavaScript and AI/LLM tools. I'm looking for a front-end developer role.</p></section>
+<section id="about" ><h2>About</h2><p class="glass">B.Tech IT student at Indus University (class of 2027) who uses AI/LLM tools such as Claude Code to build web and mobile apps. I'm looking for a front-end role with an AI focus.</p></section>
+<section id="ai"><h2>How I build with AI</h2><div class="projects"><div class="glass"><h3>Build faster</h3><p>I use AI tools to speed up development.</p></div><div class="glass"><h3>Debug and optimize</h3><p>I use them to find problems and improve code.</p></div><div class="glass"><h3>Stay consistent</h3><p>I use them to standardize component structure.</p></div></div></section>
 <section id="projects"><h2>Projects</h2>
  <p>Pick a skill to see where I used it.</p>
  <div class="chips" id="chips"></div>
  <div class="projects">
-  <article class="card" data-s="React,JavaScript,Vite,AI tools"><h3>Resume Builder</h3><small>React · JavaScript · Vite</small><ul><li>Responsive web app with customizable layout templates</li><li>Real-time editing with a live preview</li><li>Modular, reusable components, built faster with AI tools</li></ul></article>
+  <article class="card" data-s="React,JavaScript,Vite,AI tools"><h3>AI-Assisted Resume Builder</h3><small>React · JavaScript · Vite · AI tools</small><ul><li>Responsive web app with customizable layout templates</li><li>Real-time editing with a live preview</li><li>Modular, reusable components, built and standardized with AI tools</li></ul></article>
   <article class="card" data-s="JavaScript,Expo,JSON"><h3>RiderPro</h3><small>Expo · JavaScript · JSON</small><ul><li>Motorcycle riding and navigation app prototype</li><li>Navigation screens with quick access to rider statistics</li><li>Group tracking design for member positions</li><li>Search for fuel stations, food stops and stays</li></ul></article>
  </div>
 </section>
@@ -90,7 +91,7 @@ nav a{color:#fff;text-decoration:none;font:600 13px var(--b);padding:8px 13px;bo
 </section>
 </main>
 <footer class="wrap glass" id="contact"><h2>Let's talk</h2><div id="mail">vedant2250@gmail.com</div><button id="copy">Copy email</button></footer>
-<nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#ai">AI</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
 <script>
 const chips=document.getElementById('chips'),cards=[...document.querySelectorAll('.card')];
 [...new Set(cards.flatMap(c=>c.dataset.s.split(',')))].forEach(s=>{
