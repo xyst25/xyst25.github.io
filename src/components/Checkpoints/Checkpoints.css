@@ -1,0 +1,144 @@
+.checkpoints {
+  padding: var(--spacing-3xl) 0;
+}
+
+.checkpoints__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  position: relative;
+}
+
+.checkpoints__timeline::before {
+  content: '';
+  position: absolute;
+  left: 36px;
+  top: 0;
+  bottom: 0;
+  width: var(--line-weight);
+  background: var(--ink);
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.checkpoint {
+  display: flex;
+  gap: var(--spacing-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.checkpoint__marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 72px;
+}
+
+.checkpoint__number {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0.3;
+  z-index: 2;
+  background: var(--paper);
+  padding: 0 var(--spacing-sm);
+}
+
+.checkpoint__line {
+  width: var(--line-weight-bold);
+  height: 100%;
+  min-height: 60px;
+  background: var(--signal);
+  margin-top: -4px;
+  z-index: 1;
+}
+
+.checkpoint__content {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: var(--line-weight) solid var(--ink);
+  background: var(--paper);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.checkpoint__content:hover {
+  border-color: var(--signal);
+  box-shadow: 4px 4px 0 var(--signal);
+}
+
+.checkpoint__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.checkpoint__stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: var(--line-weight) solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.checkpoint__title {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  color: var(--ink);
+}
+
+.checkpoint__org {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: var(--spacing-xs);
+}
+
+.checkpoint__date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+.checkpoint__description {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+@media (max-width: 768px) {
+  .checkpoints {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .checkpoints__timeline::before {
+    left: 24px;
+  }
+
+  .checkpoint__marker {
+    width: 48px;
+  }
+
+  .checkpoint__number {
+    font-size: 1.25rem;
+  }
+
+  .checkpoint__content {
+    padding: var(--spacing-md);
+  }
+}

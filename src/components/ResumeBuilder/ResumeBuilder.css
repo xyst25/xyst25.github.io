@@ -1,0 +1,258 @@
+.resume-builder {
+  padding: var(--spacing-3xl) 0;
+}
+
+.resume-builder__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-2xl);
+}
+
+.resume-builder__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.resume-builder__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.resume-builder__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.resume-builder__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.resume-builder__field input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: var(--line-weight) solid var(--ink);
+  background: var(--paper);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.resume-builder__field input:focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 2px var(--signal);
+  outline: none;
+}
+
+.resume-builder__templates {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.resume-builder__template {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: var(--line-weight) solid var(--ink);
+  background: var(--paper);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.resume-builder__template:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.resume-builder__template.active {
+  background: var(--signal);
+  color: var(--paper);
+  border-color: var(--signal);
+}
+
+.resume-builder__template:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.resume-builder__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  list-style: none;
+}
+
+.resume-builder__stack li {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: var(--line-weight) solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  background: var(--paper);
+}
+
+.resume-builder__preview-wrapper {
+  position: sticky;
+  top: 120px;
+  height: fit-content;
+}
+
+.resume-builder__preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.resume-builder__badge {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: var(--line-weight) solid var(--signal);
+  color: var(--signal);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.resume-builder__preview {
+  border: var(--line-weight) solid var(--ink);
+  background: #fff;
+  min-height: 500px;
+  max-height: 70vh;
+  overflow: auto;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.resume-preview {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink);
+  padding: var(--spacing-xl);
+}
+
+.resume-preview--modern {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--spacing-xl);
+}
+
+.resume-preview__sidebar {
+  border-right: var(--line-weight-bold) solid var(--ink);
+  padding-right: var(--spacing-xl);
+}
+
+.resume-preview__header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: var(--line-weight) solid var(--ink);
+}
+
+.resume-preview__name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.resume-preview__role {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.resume-preview__section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.resume-preview__section-title {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-xs);
+  border-bottom: var(--line-weight) solid var(--ink);
+}
+
+.resume-preview__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.resume-preview__skills span {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: var(--line-weight) solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.resume-preview__project {
+  margin-bottom: var(--spacing-md);
+}
+
+.resume-preview__project h3 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.resume-preview__project p {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.resume-preview__contact {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-bottom: var(--spacing-xs);
+  color: var(--ink-muted);
+}
+
+@media (min-width: 768px) {
+  .resume-builder__layout {
+    grid-template-columns: 380px 1fr;
+    align-items: start;
+  }
+
+  .resume-builder__controls {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .resume-builder {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .resume-builder__preview {
+    max-height: 60vh;
+  }
+
+  .resume-preview--modern {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-preview__sidebar {
+    border-right: none;
+    border-bottom: var(--line-weight-bold) solid var(--ink);
+    padding-right: 0;
+    padding-bottom: var(--spacing-xl);
+  }
+}
