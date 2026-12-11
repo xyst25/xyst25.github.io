@@ -1,16 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Vedant Trivedi - AI-Assisted Front-End Developer Portfolio" />
-    <title>Vedant Trivedi | Roadbook Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}
+</style>
+<title>Vedant Trivedi Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: night-ride hero, then stops along one road */
+:root{color-scheme:dark;--bg:#0b0e1f;--panel:#151a33;--fg:#eef0fa;--mute:#a3a9c8;--amber:#ffb531;--red:#ff4d5e;--teal:#3fe0c5;--d:'Chakra Petch',sans-serif;--b:Inter,system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--b)}
+.wrap{max-width:900px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.6rem,10vw,5.6rem);text-transform:uppercase}
+h2{font-size:2rem;margin-bottom:20px}
+header{position:relative;height:640px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;padding-top:48px;text-align:center}
+header p{margin:10px 0 18px;color:var(--mute)}
+button,.btn{font:600 14px var(--d);color:var(--fg);background:var(--panel);border:1px solid #333b66;padding:10px 18px;border-radius:4px;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button:hover,.btn:hover{border-color:var(--amber)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.primary{background:var(--amber);color:#1b1200;border-color:var(--amber)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#speed{position:absolute;right:16px;bottom:14px;font:700 28px var(--d);color:var(--teal);font-variant-numeric:tabular-nums}
+section{padding-block:56px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button[aria-pressed=true]{background:var(--teal);color:#04231e;border-color:var(--teal)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--panel);padding:24px;border-radius:10px;border-top:3px solid var(--amber);transition:transform .15s,opacity .25s}
+.card small{color:var(--teal)}
+.card ul{padding-left:18px;color:var(--mute);margin-bottom:0}
+.dim{opacity:.3}
+.route{border-left:4px dashed var(--amber);padding-left:24px;display:grid;gap:28px}
+.route time{font:700 14px var(--d);color:var(--red)}
+.route p{margin:4px 0;color:var(--mute)}
+footer{padding-block:64px 48px;text-align:center}
+#mail{user-select:all;font:700 clamp(1.1rem,5vw,1.8rem) var(--d);color:var(--amber);margin:8px 0 16px;overflow-wrap:anywhere}
+
+/* iOS glass skin */
+:root{--bg:#0a0a1f;--fg:#fff;--mute:#d3d5ea;--amber:#ffd60a;--red:#ff9fb0;--teal:#64e6ff;--d:-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,sans-serif;--b:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 12% 18%,#7b3ff2 0,transparent 42%),radial-gradient(circle at 88% 30%,#ff3d81 0,transparent 38%),radial-gradient(circle at 25% 80%,#0a84ff 0,transparent 45%),radial-gradient(circle at 85% 90%,#ff9f0a 0,transparent 35%),var(--bg)}
+h1{text-transform:none;letter-spacing:-.03em}h2{letter-spacing:-.02em}
+.glass,.card,button,.btn,nav{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 36px rgba(0,0,0,.28)}
+.glass,.card{border-radius:30px;padding:28px}
+button,.btn{border-radius:99px;transition:transform .15s}
+button:hover,.btn:hover{border-color:#fff}button:active,.btn:active{transform:scale(.95)}
+.primary,button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.route{border-left:0}.route>div{border-left:3px solid rgba(255,255,255,.45);padding-left:18px}
+header .hero{display:inline-block;margin-top:36px;max-width:calc(100% - 32px);box-sizing:border-box}
+header .wrap{padding-top:0}
+section,footer{scroll-margin-top:16px}
+footer.wrap{margin-top:56px;margin-bottom:110px;padding-block:36px;max-width:620px}
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:6px;border-radius:99px;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;font:600 13px var(--b);padding:8px 13px;border-radius:99px}nav a:hover{background:rgba(255,255,255,.2)}
+/* particle hero + glass spotlight */
+header{height:780px;display:flex;flex-direction:column;justify-content:flex-end}
+canvas{touch-action:pan-y}
+header .wrap{margin:auto auto 0;width:100%;box-sizing:border-box;padding-bottom:28px;pointer-events:none}
+header .hero{margin-top:0;pointer-events:auto}
+header h1{font-size:clamp(2.2rem,8vw,4.2rem)}
+#hint{position:absolute;top:20px;left:0;right:0;text-align:center;font:600 13px var(--b);color:var(--mute);letter-spacing:.02em;pointer-events:none}
+.glass,.card{position:relative}
+.glass::after,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,-60%),rgba(255,255,255,.2),transparent 60%)}
+</style>
+</head>
+<body>
+<header>
+ <canvas id="portrait" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div class="glass hero">
+  <h1>Vedant Trivedi</h1>
+  <p>AI-Assisted Front-End Developer · LLM Tools · React · Gandhinagar, Gujarat</p>
+  <div class="row"><button id="pick" type="button">Particle-fy a photo</button><input id="pic" type="file" accept="image/*" hidden><a class="btn primary" href="#projects">See projects</a><a class="btn" href="#contact">Contact</a></div>
+  </div>
+ </div>
+ <div id="hint" aria-hidden="true">Move to rotate · press and hold to scatter</div>
+</header>
+<main class="wrap">
+<section id="about" ><h2>About</h2><p class="glass">B.Tech IT student at Indus University (class of 2027) who uses AI/LLM tools such as Claude Code to build web and mobile apps. I'm looking for a front-end role with an AI focus.</p></section>
+<section id="ai"><h2>How I build with AI</h2><div class="projects"><div class="glass"><h3>Build faster</h3><p>I use AI tools to speed up development.</p></div><div class="glass"><h3>Debug and optimize</h3><p>I use them to find problems and improve code.</p></div><div class="glass"><h3>Stay consistent</h3><p>I use them to standardize component structure.</p></div></div></section>
+<section id="skills"><h2>Skills</h2><div class="glass"><p><b>AI/LLM:</b> Hugging Face, Claude Code</p><p><b>Languages:</b> Python, SQL, JavaScript, HTML5, CSS3</p><p><b>Web and tools:</b> React, Expo, Vite, REST APIs, JSON</p></div></section>
+<section id="projects"><h2>Projects</h2>
+ <p>Pick a skill to see where I used it.</p>
+ <div class="chips" id="chips"></div>
+ <div class="projects">
+  <article class="card" data-s="React,JavaScript,Vite,AI tools"><h3>AI-Assisted Resume Builder</h3><small>React · JavaScript · Vite · AI tools</small><ul><li>Responsive web app with customizable layout templates</li><li>Real-time editing with a live preview</li><li>Modular, reusable components, built and standardized with AI tools</li></ul></article>
+  <article class="card" data-s="JavaScript,Expo,JSON"><h3>RiderPro</h3><small>Expo · JavaScript · JSON</small><ul><li>Motorcycle riding and navigation app prototype</li><li>Navigation screens with quick access to rider statistics</li><li>Group tracking design for member positions</li><li>Search for fuel stations, food stops and stays</li></ul></article>
+ </div>
+</section>
+<section id="journey"><h2>The road so far</h2>
+ <div class="route glass">
+  <div><time>2027 (expected)</time><h3>B.Tech in Information Technology</h3><p>Indus University</p></div>
+  <div><time>December 2025</time><h3>Web Developer Intern, Dharmakit Networks</h3><p>Front-end development tasks and core layout improvements.</p></div>
+  <div><time>June 2025</time><h3>Web Developer Intern, Uptake Infotech</h3><p>Completed a web development internship.</p></div>
+  <div><time>May 2024</time><h3>Complete Python Bootcamp</h3><p>Udemy, Jose Portilla (22.5 hours)</p></div>
+ </div>
+</section>
+</main>
+<footer class="wrap glass" id="contact"><h2>Let's talk</h2><div id="mail">vedant2250@gmail.com</div><button id="copy">Copy email</button></footer>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#ai">AI</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+<script>
+const chips=document.getElementById('chips'),cards=[...document.querySelectorAll('.card')];
+[...new Set(cards.flatMap(c=>c.dataset.s.split(',')))].forEach(s=>{
+ const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';
+  [...chips.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);
+  cards.forEach(c=>c.classList.toggle('dim',on&&!c.dataset.s.split(',').includes(s)))};
+ chips.append(b)});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still)cards.forEach(c=>{c.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`};c.onpointerleave=()=>c.style.transform=''});
+document.getElementById('copy').onclick=e=>{const b=e.target;navigator.clipboard.writeText('vedant2250@gmail.com').then(()=>b.textContent='Copied',()=>{getSelection().selectAllChildren(document.getElementById('mail'));b.textContent='Selected, press copy'})};
+const cv=document.getElementById('portrait'),g=cv.getContext('2d'),hdr=cv.parentElement,hero=hdr.querySelector('.hero');
+let W,H,s=1,cy0=0,P=[],mx=0,my=0,px=-999,py=-999,ry=0,rx=0,scatter=false;
+function size(){const k=devicePixelRatio||1;W=hdr.clientWidth;H=hdr.clientHeight;cv.width=W*k;cv.height=H*k;g.setTransform(k,0,0,k,0,0);
+ const a=hero.getBoundingClientRect().top-hdr.getBoundingClientRect().top-16;cy0=a/2;s=Math.min(W*.8/240,a*.92/300);if(still)frame(0)}
+function build(src){
+ const c=document.createElement('canvas');c.width=240;c.height=300;const x=c.getContext('2d',{willReadFrequently:true});
+ if(src){const r=Math.max(240/src.width,300/src.height);x.drawImage(src,(240-src.width*r)/2,(300-src.height*r)/2,src.width*r,src.height*r)}
+ else{const l=x.createLinearGradient(0,0,240,300);l.addColorStop(0,'#64e6ff');l.addColorStop(.5,'#b48cff');l.addColorStop(1,'#ff7ab8');
+  x.fillStyle=l;x.font='700 150px Inter,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('VT',120,150)}
+ const d=x.getImageData(0,0,240,300).data;let n=[];
+ for(let st=src?3:2,j=0;j<300;j+=st)for(let i=0;i<240;i+=st){const o=(j*240+i)*4,L=(d[o]+d[o+1]+d[o+2])/3;
+  if(d[o+3]<128||(src&&L<35))continue;
+  n.push([i-120,j-150,src?(L-128)*.35:(Math.random()-.5)*40,'rgb('+d[o]+','+d[o+1]+','+d[o+2]+')'])}
+ if(n.length>7000)n=n.filter(()=>Math.random()<7000/n.length);
+ n.sort(()=>Math.random()-.5);
+ P=n.map((q,i)=>{const o=P[i]||{x:(Math.random()-.5)*700,y:(Math.random()-.5)*700,z:(Math.random()-.5)*700,vx:0,vy:0,vz:0};
+  const a=Math.random()*6.28,b=Math.acos(Math.random()*2-1),r=220+Math.random()*120;
+  o.t=q;o.s=[r*Math.sin(b)*Math.cos(a),r*Math.sin(b)*Math.sin(a),r*Math.cos(b)];
+  if(still){o.x=q[0];o.y=q[1];o.z=q[2]}return o});
+ if(still)frame(0)}
+function frame(t){
+ const r=hdr.getBoundingClientRect();
+ if(r.bottom>0&&r.top<innerHeight){
+  ry+=(mx*.7+(still?0:Math.sin(t/2500)*.3)-ry)*.06;rx+=(-my*.4-rx)*.06;
+  const cY=Math.cos(ry),sY=Math.sin(ry),cX=Math.cos(rx),sX=Math.sin(rx),cx=W/2;
+  g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  for(const p of P){
+   const X=p.x*cY+p.z*sY,Z1=-p.x*sY+p.z*cY,Y=p.y*cX-Z1*sX,Z=p.y*sX+Z1*cX,f=500/(500+Z),sx=cx+X*f*s,sy=cy0+Y*f*s;
+   if(!still){
+    const T=scatter?p.s:p.t,dx=sx-px,dy=sy-py,dd=Math.hypot(dx,dy);
+    if(dd<90){const F=(1-dd/90)*3/dd;p.vx+=dx*F;p.vy+=dy*F}
+    p.vx=(p.vx+(T[0]-p.x)*.012)*.9;p.vy=(p.vy+(T[1]-p.y)*.012)*.9;p.vz=(p.vz+(T[2]-p.z)*.012)*.9;
+    p.x+=p.vx;p.y+=p.vy;p.z+=p.vz}
+   g.fillStyle=p.t[3];const z=Math.max(.8,1.4*f*s);g.fillRect(sx,sy,z,z)}}
+ if(!still)requestAnimationFrame(frame)}
+hdr.onpointermove=e=>{const r=hdr.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;mx=px/W*2-1;my=py/H*2-1};
+hdr.onpointerleave=()=>{px=py=-999;mx=my=0};
+hdr.onpointerdown=e=>{if(!e.target.closest('.hero'))scatter=true};
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>scatter=false));
+const pic=document.getElementById('pic');
+document.getElementById('pick').onclick=()=>pic.click();
+pic.onchange=()=>{const f=pic.files[0];if(!f)return;const im=new Image();im.onload=()=>{build(im);URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)};
+document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('.glass,.card');if(el){const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}});
+addEventListener('resize',size);size();document.fonts.ready.then(()=>build());if(!still)requestAnimationFrame(frame);
+</script>
+</body>
 </html>
